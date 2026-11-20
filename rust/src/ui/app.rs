@@ -460,10 +460,10 @@ pub struct LinewrightApp {
 }
 
 impl LinewrightApp {
-    pub fn new(cc: &eframe::CreationContext<'_>, path: Option<PathBuf>) -> LinewrightApp {
-        egui_extras::install_image_loaders(&cc.egui_ctx);
-        theme::apply(&cc.egui_ctx);
-        let mut app = LinewrightApp::without_window(cc.egui_ctx.clone(), path.is_none());
+    pub fn new(ctx: &egui::Context, path: Option<PathBuf>) -> LinewrightApp {
+        egui_extras::install_image_loaders(ctx);
+        theme::apply(ctx);
+        let mut app = LinewrightApp::without_window(ctx.clone(), path.is_none());
         app.set_document(Document::new());
         app.announce_new();
         app.autosave_minutes = settings::savetime();
@@ -475,7 +475,7 @@ impl LinewrightApp {
         if !app.leftover_copies().is_empty() {
             app.show_recovery();
         }
-        app.updates.check_if_due(&cc.egui_ctx);
+        app.updates.check_if_due(ctx);
         app
     }
 

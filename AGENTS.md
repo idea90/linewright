@@ -93,6 +93,7 @@ rust/                the app (Cargo crate "linewright")
 | Path | What it holds |
 |---|---|
 | `main.rs`, `lib.rs` | Entry point (opens a file given on the command line, or `--mcp` serves MCP) and the module list |
+| `ui/loading.rs` | The loading screen shown while the system fonts are read on another thread, then the main window |
 | `mcp.rs` | The MCP server for AI agents: tools that type at the command line through `ui::controller::Controller`, render PNGs and open and save |
 | `fonts.rs` | Fonts for text in any script: the drawing's fonts, system fallbacks, legacy code pages |
 | `update.rs` | Finding a newer release on GitHub, downloading its setup and checking its SHA-256, running it |

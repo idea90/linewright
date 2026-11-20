@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 
 use eframe::egui;
-use linewright::ui::app::{LinewrightApp, WINDOW_NAME};
+use linewright::ui::{app::WINDOW_NAME, loading::Startup};
 
 fn main() -> eframe::Result {
     let first = std::env::args_os().nth(1);
@@ -27,5 +27,5 @@ fn main() -> eframe::Result {
             .with_decorations(false), // the header is the title bar
         ..Default::default()
     };
-    eframe::run_native(WINDOW_NAME, options, Box::new(move |cc| Ok(Box::new(LinewrightApp::new(cc, path)))))
+    eframe::run_native(WINDOW_NAME, options, Box::new(move |_| Ok(Box::new(Startup::new(path)))))
 }
