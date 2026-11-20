@@ -327,10 +327,15 @@ const HOME: &[Panel] = &[
 const INSERT: &[Panel] = &[
     Panel {
         title: "Block",
+        parts: &[Part::Large(One(named("INSERT", "Insert"))), Part::Large(One(named("ATTEDIT", "Edit\nAttribute")))],
+        more: &[],
+    },
+    Panel {
+        title: "Block Definition",
         parts: &[
-            Part::Large(One(named("INSERT", "Insert"))),
-            Part::Labelled(&[One(named("BLOCK", "Create")), One(named("BEDIT", "Edit")), One(named("ATTDEF", "Define Attributes"))]),
-            Part::Labelled(&[One(named("ATTEDIT", "Edit Attribute"))]),
+            Part::Large(One(named("BLOCK", "Create\nBlock"))),
+            Part::Large(One(named("ATTDEF", "Define\nAttributes"))),
+            Part::Large(One(named("BEDIT", "Block\nEditor"))),
         ],
         more: &[],
     },
@@ -342,6 +347,7 @@ const INSERT: &[Panel] = &[
         ],
         more: &[],
     },
+    Panel { title: "Import", parts: &[Part::Large(One(named("TXT2MTEXT", "Combine\nText")))], more: &[] },
 ];
 
 const ANNOTATE: &[Panel] = &[
