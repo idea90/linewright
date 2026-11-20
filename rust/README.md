@@ -117,6 +117,7 @@ OpenGL driver). File dialogs use the XDG desktop portal.
 - Polyline widths (`PLINE` Width and Halfwidth, `PEDIT` Width, Properties), `SPLINEDIT`.
 - Text: `STYLE` for text styles (font, fixed height, width factor, oblique) and an MTEXT editor with bold, italic,
   underline, font, height, color and stacking. MTEXT's formatting shows, prints and is kept when saving.
+  `TXT2MTEXT` (Combine Text) joins selected texts into one multiline text, top line first.
 - SHX fonts (romans.shx, simplex.shx, txt.shx, isocp.shx, gothice.shx…) drawn from the font's own strokes, on
   screen and in PDFs, sized as AutoCAD sizes them. They are read from the drawing's folder, AutoCAD's `Fonts`
   folders (`C:\Program Files\Autodesk\*\Fonts`, also seen from WSL under `/mnt/c`) and `LINEWRIGHT_FONT_DIRS`.

@@ -188,6 +188,18 @@ async fn object_with_path(io: &Io, message: &str) -> Option<(Vec<Point>, bool)> 
     }
 }
 
+/// TXT2MTEXT (Combine Text): the selected texts become one multiline text, top line first.
+pub async fn txt2mtext_command(io: Io, selected: Vec<Entity>) {
+    let objects = super::edit::objects_to_edit(&io, selected).await;
+    match crate::model::mtext::combine_texts(&objects) {
+        Some(combined) => {
+            let texts = objects.into_iter().filter(|e| matches!(e.shape, Shape::Text { .. })).collect();
+            io.step(Step::Compound(vec![Step::Remove(texts), Step::Commit(vec![combined])]));
+        }
+        None => io.step(Step::Report("Select at least two text objects to combine.".into())),
+    }
+}
+
 /// DIVIDE: point objects splitting an object into equal parts.
 pub async fn divide_command(io: Io) {
     let Some((path, closed)) = object_with_path(&io, "Select object to divide:").await else { return };

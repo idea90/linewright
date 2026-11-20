@@ -1229,3 +1229,18 @@ fn cal_evaluates_an_expression() {
         assert_eq!(host.reports.last().unwrap(), result, "{expression}");
     }
 }
+
+#[test]
+fn txt2mtext_combines_texts_top_line_first() {
+    let mut host = FakeHost::default();
+    for (corner, line) in [("0,-20", "second"), ("0,0", "first")] {
+        let mut session = start("MTEXT", &mut host, vec![]);
+        typed(&mut session, &mut host, &[corner, "@50,-5", "2.5", line, ""]);
+    }
+    let texts = host.entities.clone();
+    let mut session = start("TXT2MTEXT", &mut host, texts);
+    assert!(!session.active() || session.submit_text("", &mut host).is_none());
+    assert_eq!(host.entities.len(), 1);
+    let Shape::Text { text, position, .. } = &host.entities[0].shape else { panic!("not a text") };
+    assert_eq!((text.as_str(), *position), ("first\nsecond", pt(0.0, 0.0)));
+}

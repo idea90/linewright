@@ -1,7 +1,8 @@
 //! MTEXT's formatting: reading its codes into runs of styled text, writing them back, and laying them out. Codes
 //! not shown here (\A, \Q, \T, \W, \O) are read past. A stacked run holds "upper/lower", or "upper^lower" with no bar.
 
-use super::geometry::{Point, direction};
+use super::entities::{Entity, Shape};
+use super::geometry::{Point, direction, pt};
 
 /// How a run of text differs from the text object it is in.
 #[derive(Clone, Debug, PartialEq)]
@@ -338,6 +339,37 @@ pub fn decode_percent_codes(text: &str) -> String {
     }
     out.push_str(rest);
     out
+}
+
+/// TXT2MTEXT's result: the texts as one multiline text, their lines in reading order from the top, in the top
+/// text's place, style and layer. None when fewer than two of `objects` are texts.
+pub fn combine_texts(objects: &[Entity]) -> Option<Entity> {
+    let mut texts: Vec<&Entity> = objects.iter().filter(|e| matches!(e.shape, Shape::Text { .. })).collect();
+    let Shape::Text { rotation, .. } = texts.first()?.shape else { return None };
+    if texts.len() < 2 {
+        return None;
+    }
+    // Lines run down the page as the first text's rotation sees it.
+    let down = pt(rotation.to_radians().sin(), -rotation.to_radians().cos());
+    let depth = |e: &Entity| match &e.shape {
+        Shape::Text { position, .. } => position.x * down.x + position.y * down.y,
+        _ => 0.0,
+    };
+    texts.sort_by(|a, b| depth(a).total_cmp(&depth(b)));
+    let lines: Vec<&str> = texts
+        .iter()
+        .filter_map(|e| match &e.shape {
+            Shape::Text { text, .. } => Some(text.as_str()),
+            _ => None,
+        })
+        .collect();
+    let top = texts[0];
+    let mut shape = top.shape.clone();
+    if let Shape::Text { text, formatted, .. } = &mut shape {
+        *text = lines.join("\n");
+        formatted.clear(); // the lines' own formatting codes would no longer line up with the joined text
+    }
+    Some(top.duplicate().with_shape(shape))
 }
 
 #[cfg(test)]

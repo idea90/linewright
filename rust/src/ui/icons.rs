@@ -262,6 +262,9 @@ fn shape(name: &str) -> Option<&'static str> {
         "MLEDIT" => concat!(r#"<path d="M3 8h18M3 12h7v8M14 12h7"/><path d="M14 12v3" stroke-dasharray="1.5 1.5"/>"#, pencil!()),
         "MLSTYLE" => concat!(mline_art!(), gear!()),
         "TEXT" => r#"<path d="M5.5 20.5 12 3.5l6.5 17M8 14.5h8"/>"#,
+        "TXT2MTEXT" => {
+            r##"<path d="M3 4h7M3 8h5" stroke="#4aa3ff"/><path d="m11 6 3 3-3 3"/><path d="M14 14h7M14 17.5h7M14 21h5" stroke-width="1.4"/>"##
+        }
         "MTEXT" => r#"<path d="M3 12.5 7 3.5l4 9M4.5 9.5h5"/><path d="M14 5h7M14 9h7M3 16h18M3 20h13" stroke-width="1.4"/>"#,
         "TEXTEDIT" => concat!(r#"<path d="M3 17.5 8.5 3.5l5.5 14M5 12.5h7"/>"#, pencil!()),
         "STYLE" => concat!(r#"<path d="M3 18 8.5 3.5 14 18M5 13h7"/>"#, gear!()),
@@ -637,6 +640,7 @@ mod tests {
         "MEASUREGEOM",
         "ATTEDIT",
         "EATTEDIT",
+        "TXT2MTEXT",
         "ZOOM_EXTENTS",
         "ZOOM_IN",
         "ZOOM_OUT",
